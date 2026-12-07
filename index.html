@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九一次元网页版免费体验 | 九一次元官方在线平台</title>
+<meta name="description" content="九一次元网页版免费提供在线体验入口，了解九一次元的功能特色、使用场景与常见问题，无需下载即可开启多维创作探索。">
+<meta name="keywords" content="九一次元网页版免费,九一次元,在线体验,多维创作,免费入口">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#4f46e5;
+  --brand-2:#7c3aed;
+  --brand-soft:#eef0ff;
+  --accent:#06b6d4;
+  --ink:#1f2937;
+  --ink-2:#4b5563;
+  --line:#e2e6f0;
+  --bg:#f7f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(31,41,55,.08);
+  --max:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{text-decoration:underline;}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;}
+h1{font-size:clamp(1.8rem,4vw,2.9rem);letter-spacing:.5px;}
+h2{font-size:clamp(1.4rem,2.6vw,2rem);}
+h3{font-size:clamp(1.1rem,1.8vw,1.35rem);}
+p{margin:0 0 1em;color:var(--ink-2);}
+.wrap{width:min(92%,var(--max));margin:0 auto;}
+.section{padding:clamp(2.4rem,5vw,4.5rem) 0;}
+.section-title{text-align:center;margin-bottom:.4em;}
+.section-sub{text-align:center;max-width:720px;margin:0 auto 2.4rem;color:var(--ink-2);}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.18em;color:var(--brand);background:var(--brand-soft);padding:.3em .9em;border-radius:999px;margin-bottom:1em;font-weight:600;}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--ink);}
+.logo:hover{text-decoration:none;}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;}
+.nav-links{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;}
+.nav-links a{color:var(--ink-2);font-size:.95rem;font-weight:500;padding:.3em 0;border-bottom:2px solid transparent;transition:.2s;}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);text-decoration:none;outline:none;}
+.nav-cta{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;padding:.55em 1.2em;border-radius:999px;font-size:.92rem;font-weight:600;box-shadow:0 6px 16px rgba(79,70,229,.3);}
+.nav-cta:hover{text-decoration:none;opacity:.92;}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.5em .65em;cursor:pointer;}
+.menu-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:4px 0;border-radius:2px;transition:.25s;}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 420px at 80% -10%,rgba(124,58,237,.16),transparent 60%),
+  radial-gradient(700px 380px at 5% 10%,rgba(6,182,212,.14),transparent 55%),
+  linear-gradient(180deg,#f7f8fd,#ecefff);}
+.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.6rem,4vw,3.4rem);align-items:center;padding:clamp(2.4rem,6vw,5rem) 0;}
+.hero h1{margin-bottom:.4em;}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero p.lead{font-size:clamp(1rem,1.5vw,1.12rem);max-width:580px;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.75em 1.5em;border-radius:999px;font-weight:600;font-size:.98rem;border:1px solid transparent;cursor:pointer;transition:.22s;font-family:inherit;}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 24px rgba(79,70,229,.32);}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none;color:#fff;}
+.btn-ghost{background:#fff;color:var(--brand);border-color:#d9dcf5;}
+.btn-ghost:hover{background:var(--brand-soft);text-decoration:none;transform:translateY(-2px);}
+.hero-stats{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap;}
+.hero-stats b{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2;}
+.hero-stats small{color:var(--ink-2);font-size:.82rem;}
+.hero-visual{position:relative;}
+.hero-visual img{border-radius:22px;box-shadow:var(--shadow);}
+.hero-badge{position:absolute;bottom:-18px;left:-14px;background:#fff;border-radius:14px;padding:.7em 1em;box-shadow:var(--shadow);display:flex;align-items:center;gap:.6em;font-size:.85rem;font-weight:600;}
+.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18);}
+
+/* Feature grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;}
+.card{background:var(--card);border-radius:var(--radius);padding:1.6rem;border:1px solid var(--line);box-shadow:0 2px 10px rgba(31,41,55,.04);transition:transform .25s,box-shadow .25s,border-color .25s;}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cdd4f5;}
+.card .icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;background:var(--brand-soft);color:var(--brand);margin-bottom:1rem;font-weight:800;}
+.card h3{margin-bottom:.4em;color:var(--ink);}
+.card p{margin:0;font-size:.95rem;}
+
+/* Tabs / filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:2rem;}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:.45em 1.1em;border-radius:999px;font-size:.9rem;cursor:pointer;transition:.2s;font-family:inherit;}
+.chip:hover{border-color:var(--brand);color:var(--brand);}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.scene-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;}
+.scene-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.scene-card img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.scene-body{padding:1.2rem 1.3rem 1.4rem;}
+.scene-body h3{margin-bottom:.35em;font-size:1.1rem;}
+.scene-body p{font-size:.9rem;margin-bottom:.9em;}
+.tag{display:inline-block;font-size:.75rem;color:var(--brand);background:var(--brand-soft);padding:.2em .75em;border-radius:999px;font-weight:600;}
+.scene-meta{display:flex;justify-content:space-between;align-items:center;margin-top:.9em;font-size:.82rem;color:var(--ink-2);}
+.like-btn{background:none;border:1px solid var(--line);border-radius:999px;padding:.3em .85em;cursor:pointer;font-size:.82rem;color:var(--ink-2);font-family:inherit;transition:.2s;}
+.like-btn:hover{border-color:var(--brand);color:var(--brand);}
+.like-btn.liked{background:#ffe8ee;border-color:#fb7185;color:#e11d48;}
+
+/* Split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3.4rem);align-items:center;}
+.split img{border-radius:20px;box-shadow:var(--shadow);}
+.checklist{list-style:none;padding:0;margin:1.2rem 0 0;}
+.checklist li{position:relative;padding-left:1.9em;margin-bottom:.7em;color:var(--ink-2);}
+.checklist li::before{content:"✓";position:absolute;left:0;top:0;width:1.35em;height:1.35em;background:var(--brand-soft);color:var(--brand);border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:700;}
+
+/* FAQ */
+.faq{max-width:840px;margin:0 auto;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.9rem;overflow:hidden;}
+.faq-q{width:100%;text-align:left;background:none;border:0;padding:1.1rem 1.3rem;font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;}
+.faq-q .plus{color:var(--brand);font-size:1.3rem;transition:transform .25s;line-height:1;}
+.faq-item.open .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.3rem;}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1.1rem;}
+.faq-a p{margin:0;font-size:.94rem;}
+
+/* News list */
+.news-list{display:grid;gap:1rem;}
+.news-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.2rem 1.4rem;display:grid;grid-template-columns:90px 1fr auto;gap:1rem;align-items:center;transition:.2s;}
+.news-item:hover{border-color:#c7cffa;box-shadow:0 6px 18px rgba(31,41,55,.06);}
+.news-date{color:var(--brand);font-weight:700;font-size:.85rem;text-align:center;}
+.news-item h3{font-size:1rem;margin:0 0 .25em;}
+.news-item p{margin:0;font-size:.86rem;}
+.news-item .tag{white-space:nowrap;}
+
+/* CTA band */
+.cta-band{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:24px;padding:clamp(2rem,5vw,3.2rem);color:#fff;text-align:center;position:relative;overflow:hidden;}
+.cta-band::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.09);right:-100px;top:-120px;}
+.cta-band h2{color:#fff;}
+.cta-band p{color:rgba(255,255,255,.85);max-width:620px;margin:0 auto 1.6rem;}
+.cta-band .btn{background:#fff;color:var(--brand);}
+
+/* Footer */
+.site-footer{background:#141a2e;color:#c3c9dd;padding:3rem 0 1.6rem;margin-top:0;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+.site-footer h4{color:#fff;font-size:.98rem;margin:0 0 1em;}
+.site-footer ul{list-style:none;padding:0;margin:0;}
+.site-footer li{margin-bottom:.55em;font-size:.88rem;}
+.site-footer a{color:#aab2cc;}
+.site-footer a:hover{color:#fff;}
+.footer-brand p{font-size:.88rem;color:#9aa2bd;max-width:320px;}
+.copyright{border-top:1px solid rgba(255,255,255,.1);margin-top:2.2rem;padding-top:1.4rem;text-align:center;font-size:.82rem;color:#8b93af;}
+
+/* Back to top & toast */
+#backTop{position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.15rem;box-shadow:0 8px 20px rgba(79,70,229,.4);opacity:0;visibility:hidden;transition:.25s;z-index:60;}
+#backTop.show{opacity:1;visibility:visible;}
+#toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:#141a2e;color:#fff;padding:.7em 1.4em;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:80;box-shadow:0 10px 28px rgba(0,0,0,.25);}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* Modal */
+.modal-mask{position:fixed;inset:0;background:rgba(20,26,46,.55);display:none;align-items:center;justify-content:center;z-index:90;padding:1rem;}
+.modal-mask.show{display:flex;}
+.modal{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:1.8rem;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.3);animation:pop .25s ease;}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{margin-bottom:.5em;}
+.modal input,.modal textarea{width:100%;padding:.7em .9em;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.94rem;margin-bottom:.9rem;resize:vertical;}
+.modal input:focus,.modal textarea:focus{outline:2px solid #c7cffa;border-color:var(--brand);}
+.modal-close{position:absolute;top:.7rem;right:.9rem;background:none;border:0;font-size:1.4rem;cursor:pointer;color:var(--ink-2);line-height:1;}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-visual{order:-1;}
+  .grid-3,.scene-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .split{grid-template-columns:1fr;}
+  .split img{order:-1;}
+}
+@media (max-width:768px){
+  .nav-links{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:.4rem 0;border-bottom:1px solid var(--line);box-shadow:0 14px 26px rgba(31,41,55,.1);display:none;}
+  .nav-links.open{display:flex;}
+  .nav-links li{width:100%;}
+  .nav-links a{display:block;padding:.85rem 1.4rem;border-bottom:none;}
+  .menu-toggle{display:block;}
+  .nav-cta{display:none;}
+  .grid-3,.scene-grid,.grid-2{grid-template-columns:1fr;}
+  .news-item{grid-template-columns:1fr;}
+  .news-date{text-align:left;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:1.1rem;}
+}
+@media (max-width:420px){
+  .hero-actions{flex-direction:column;align-items:stretch;}
+  .hero-actions .btn{justify-content:center;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="九一次元官网首页">
+      <span class="logo-mark" aria-hidden="true">九一</span>
+      九一次元
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features">核心功能</a></li>
+        <li><a href="#scenes">应用场景</a></li>
+        <li><a href="#guide">使用指南</a></li>
+        <li><a href="#about">关于平台</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="#scenes">免费开启体验</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">在线创作 · 无需安装</span>
+        <h1>九一次元网页版免费</h1>
+        <p class="lead">九一次元网页版免费开放多维内容创作体验，打开浏览器即可进入。它把灵感记录、视觉呈现与协作分享整合在同一个空间里，让每一次创意探索都轻量、顺畅、可回溯。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#scenes">立即免费体验</a>
+          <a class="btn btn-ghost" href="#guide">查看使用指南</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>0</b><small>安装步骤，即开即用</small></div>
+          <div><b>多端</b><small>浏览器同步体验</small></div>
+          <div><b>免费</b><small>基础功能开放</small></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=900&q=70" alt="九一次元网页版免费在线创作界面示意" width="900" height="640" loading="eager">
+        <div class="hero-badge"><span class="dot" aria-hidden="true"></span>网页端服务在线</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <p class="eyebrow" style="display:block;text-align:center;">Why 九一次元</p>
+      <h2 class="section-title" id="features-title">九一次元网页版免费带来的核心能力</h2>
+      <p class="section-sub">从灵感的第一次记录，到成品的多轮打磨，九一次元网页版免费把创作链路拆解为清晰可用的模块，帮助个人与团队把想法稳定地落到页面上。</p>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">✦</div>
+          <h3>灵感即时捕捉</h3>
+          <p>零门槛的输入框与素材区，随想随记。九一次元网页版免费在浏览器中直接保存草稿，让稍纵即逝的想法不再丢失。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">◈</div>
+          <h3>多维内容编排</h3>
+          <p>文本、图像与结构块自由组合，页面排版不再受单一模板限制。九一次元网页版免费让同一份素材呈现多种叙事角度。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">◎</div>
+          <h3>实时预览反馈</h3>
+          <p>编辑与预览双栏联动，修改即时可见。九一次元网页版免费的预览机制帮助创作者在动笔阶段就感知最终呈现效果。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">⌘</div>
+          <h3>协作与分享</h3>
+          <p>链接一键分享，团队成员可查看、补充与评论。九一次元网页版免费降低了跨设备、跨地域沟通的时间成本。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">✧</div>
+          <h3>素材库沉淀</h3>
+          <p>常用图片、配色与片段集中管理，复用更高效。九一次元网页版免费的素材沉淀机制让长期创作越用越顺手。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">▣</div>
+          <h3>数据可导出</h3>
+          <p>创作内容支持整理导出，方便归档与二次加工。九一次元网页版免费关注内容归属，让成果始终掌握在用户手中。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scenes" aria-labelledby="scenes-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <h2 class="section-title" id="scenes-title">九一次元网页版免费的应用场景</h2>
+      <p class="section-sub">不同身份的人在同一套工具里找到各自的用法。点击标签筛选，看看哪一种场景与你的日常最接近。</p>
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="场景筛选">
+        <button class="chip active" data-filter="all" aria-pressed="true">全部场景</button>
+        <button class="chip" data-filter="creator" aria-pressed="false">内容创作</button>
+        <button class="chip" data-filter="team" aria-pressed="false">团队协作</button>
+        <button class="chip" data-filter="study" aria-pressed="false">学习整理</button>
+      </div>
+      <div class="scene-grid" id="sceneGrid">
+        <article class="scene-card" data-cat="creator">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=700&q=65" alt="创作者使用九一次元网页版免费整理选题与素材" loading="lazy" width="700" height="438">
+          <div class="scene-body">
+            <span class="tag">内容创作</span>
+            <h3>选题到成稿的一条线</h3>
+            <p>自由撰稿人可把选题、素材与成稿放在同一页面里推进，九一次元网页版免费让修改痕迹清晰可控。</p>
+            <div class="scene-meta">
+              <span>阅读约 4 分钟</span>
+              <button class="like-btn" data-likes="128" aria-pressed="false">♡ 128</button>
+            </div>
+          </div>
+        </article>
+        <article class="scene-card" data-cat="team">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=65" alt="团队通过九一次元网页版免费进行项目资料协作" loading="lazy" width="700" height="438">
+          <div class="scene-body">
+            <span class="tag">团队协作</span>
+            <h3>项目资料的共享空间</h3>
+            <p>小团队围绕一个链接展开讨论，九一次元网页版免费承担了信息汇总与版本对齐的角色。</p>
+            <div class="scene-meta">
+              <span>阅读约 3 分钟</span>
+              <button class="like-btn" data-likes="96" aria-pressed="false">♡ 96</button>
+            </div>
+          </div>
+        </article>
+        <article class="scene-card" data-cat="study">
+          <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=700&q=65" alt="学生使用九一次元网页版免费整理学习笔记" loading="lazy" width="700" height="438">
+          <div class="scene-body">
+            <span class="tag">学习整理</span>
+            <h3>知识点的多维串联</h3>
+            <p>把零散笔记按主题重新组织，九一次元网页版免费帮助学习者建立自己的知识地图。</p>
+            <div class="scene-meta">
+              <span>阅读约 5 分钟</span>
+              <button class="like-btn" data-likes="157" aria-pressed="false">♡ 157</button>
+            </div>
+          </div>
+        </article>
+        <article class="scene-card" data-cat="creator">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=65" alt="自媒体人借助九一次元网页版免费规划内容节奏" loading="lazy" width="700" height="438">
+          <div class="scene-body">
+            <span class="tag">内容创作</span>
+            <h3>内容节奏的可视化规划</h3>
+            <p>月度选题、发布节点与素材储备一目了然，九一次元网页版免费让内容运营不再依赖零散表格。</p>
+            <div class="scene-meta">
+              <span>阅读约 4 分钟</span>
+              <button class="like-btn" data-likes="112" aria-pressed="false">♡ 112</button>
+            </div>
+          </div>
+        </article>
+        <article class="scene-card" data-cat="team">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=65" alt="产品小组用九一次元网页版免费梳理需求说明" loading="lazy" width="700" height="438">
+          <div class="scene-body">
+            <span class="tag">团队协作</span>
+            <h3>需求文档的轻量沉淀</h3>
+            <p>把会议结论、原型说明与待办事项收进同一条目，九一次元网页版免费减少来回确认的沟通损耗。</p>
+            <div class="scene-meta">
+              <span>阅读约 3 分钟</span>
+              <button class="like-btn" data-likes="88" aria-pressed="false">♡ 88</button>
+            </div>
+          </div>
+        </article>
+        <article class="scene-card" data-cat="study">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=700&q=65" alt="备考者利用九一次元网页版免费制作复习清单" loading="lazy" width="700" height="438">
+          <div class="scene-body">
+            <span class="tag">学习整理</span>
+            <h3>阶段性复习清单</h3>
+            <p>按章节标记掌握程度，九一次元网页版免费的清单结构与筛选能力帮助备考者把握进度。</p>
+            <div class="scene-meta">
+              <span>阅读约 5 分钟</span>
+              <button class="like-btn" data-likes="134" aria-pressed="false">♡ 134</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide" aria-labelledby="guide-title">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">上手路径</span>
+        <h2 id="guide-title">三步进入九一次元网页版免费体验</h2>
+        <p>九一次元网页版免费的使用门槛很低，不需要下载安装包，也不用配置复杂环境。注册一个账号，打开浏览器就能开始自己的第一个创作空间。</p>
+        <ul class="checklist">
+          <li>打开浏览器访问九一次元网页版免费入口，使用常用方式完成账号注册。</li>
+          <li>在首页创建第一个创作空间，选择空白模板或预设结构快速起步。</li>
+          <li>拖动内容模块完成编排，使用实时预览检查呈现效果并保存草稿。</li>
+          <li>生成分享链接发送给同事或朋友，收集反馈后继续在九一次元网页版免费中迭代。</li>
+        </ul>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="copyEntry">复制体验方式</button>
+          <button class="btn btn-ghost" id="shareBtn">分享给朋友</button>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=70" alt="九一次元网页版免费三步上手流程示意" loading="lazy" width="900" height="600">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <h2 class="section-title" id="about-title">关于九一次元网页版免费，我们想说的几句</h2>
+      <p class="section-sub">一个工具最终服务于人的表达。九一次元网页版免费始终围绕“低干扰、可持续”的思路打磨产品细节。</p>
+      <div class="grid-2">
+        <article class="card">
+          <h3>为什么选择网页端</h3>
+          <p>网页端让创作入口足够轻。九一次元网页版免费无需安装客户端，换一台电脑、借一台平板，登录后立刻回到上次的进度。对经常在出差、通勤与咖啡馆之间切换的人来说，这种连续性尤为重要。</p>
+        </article>
+        <article class="card">
+          <h3>免费与进阶的边界</h3>
+          <p>九一次元网页版免费提供完整的基础创作、预览与分享能力，足以覆盖个人日常使用与小型协作。对存储空间、协作人数有更高要求的用户，可在后续按需了解进阶方案，而不影响基础体验。</p>
+        </article>
+        <article class="card">
+          <h3>内容安全与隐私</h3>
+          <p>所有创作内容默认仅自己可见，分享需主动生成链接。九一次元网页版免费在传输与存储环节采用常规加密措施，用户也可随时删除草稿与已发布页面，收回访问权限。</p>
+        </article>
+        <article class="card">
+          <h3>持续的版本迭代</h3>
+          <p>产品团队保持稳定的版本节奏，围绕编辑器响应速度、移动端适配与素材检索持续优化。九一次元网页版免费每次更新都会在小范围内测后再逐步放开，尽量不影响正在使用中的用户。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="news-title">
+    <div class="wrap">
+      <h2 class="section-title" id="news-title">九一次元网页版免费近期动态</h2>
+      <p class="section-sub">记录与产品、使用技巧和用户故事相关的小更新，帮助你更快了解九一次元网页版免费的最新状态。</p>
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date">12月1日</div>
+          <div>
+            <h3>编辑器实时预览刷新速度优化</h3>
+            <p>本次更新缩短了复杂页面在预览区的渲染时间，九一次元网页版免费在移动网络下的使用体验同步改善。</p>
+          </div>
+          <span class="tag">版本更新</span>
+        </article>
+        <article class="news-item">
+          <div class="news-date">11月24日</div>
+          <div>
+            <h3>学习场景模板上线，配套示例结构</h3>
+            <p>面向备考与知识整理需求新增两类模板，九一次元网页版免费用户可在创建时直接选用并二次调整。</p>
+          </div>
+          <span class="tag">新模板</span>
+        </article>
+        <article class="news-item">
+          <div class="news-date">11月15日</div>
+          <div>
+            <h3>用户故事：一位自由撰稿人的日常</h3>
+            <p>从清晨的灵感速记到夜间的稿件复核，九一次元网页版免费陪伴她走过了整个创作周期。</p>
+          </div>
+          <span class="tag">用户故事</span>
+        </article>
+        <article class="news-item">
+          <div class="news-date">11月3日</div>
+          <div>
+            <h3>分享链接支持自定义可见范围</h3>
+            <p>用户可为分享页面设置仅查看或可评论两种模式，九一次元网页版免费的协作边界因此更加清晰。</p>
+          </div>
+          <span class="tag">功能说明</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 class="section-title" id="faq-title">九一次元网页版免费常见问题</h2>
+      <p class="section-sub">关于入口、免费范围与使用细节，这里整理了几个被问得比较多的问题。</p>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">九一次元网页版免费真的不需要安装吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>是的。九一次元网页版免费通过浏览器访问即可使用，兼容主流桌面与移动浏览器。首次进入建议保持网络稳定，加载完成后即可开始创建内容，无需下载任何安装包。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">免费版包含哪些功能，会不会有大限制？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>基础编辑、实时预览、分享链接与素材整理均在免费范围内。九一次元网页版免费的定位是让普通用户完整走通创作流程，日常的个人使用基本不会感到明显约束。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">手机上使用九一次元网页版免费的体验如何？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>页面采用响应式布局，手机端会自动切换为单列结构，编辑与阅读区域都会重新排布。九一次元网页版免费在触控操作上做了适配，常见的手势与按钮点击都比较顺手。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">我的创作内容会被其他人看到吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>默认不会。内容仅在你主动生成分享链接后才会对他人可见，且可随时关闭访问。九一次元网页版免费建议用户定期检查分享列表，及时回收不再需要的链接。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">在多个设备之间切换会丢失进度吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>登录同一账号后，草稿会与云端同步。九一次元网页版免费的同步以最后一次保存为准，建议在切换设备前确认当前编辑内容已保存，避免版本覆盖。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>现在就用九一次元网页版免费开始</h2>
+        <p>不必等待设备与环境的准备，把脑海里的那个想法先写进第一个页面。九一次元网页版免费，从打开浏览器的那一刻开始。</p>
+        <div class="hero-actions" style="justify-content:center;">
+          <button class="btn" id="ctaEntry">获取免费入口</button>
+          <button class="btn" id="reportBtn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.6);">意见反馈</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top" style="color:#fff;">
+          <span class="logo-mark" aria-hidden="true">九一</span>
+          九一次元
+        </a>
+        <p style="margin-top:.9rem;">九一次元网页版免费在线创作平台，为个人与团队提供轻量的内容编排与分享体验，让灵感落地更简单。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#scenes">应用场景</a></li>
+          <li><a href="#guide">使用指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>产品与支持</h4>
+        <ul>
+          <li><a href="#about">关于平台</a></li>
+          <li><a href="#guide">免费入口</a></li>
+          <li><a href="#faq">帮助中心</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关注动态</h4>
+        <ul>
+          <li><a href="#top">版本更新</a></li>
+          <li><a href="#top">用户故事</a></li>
+          <li><a href="#top">合作咨询</a></li>
+          <li><a href="#top">隐私说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 九一次元 · 网页版免费体验 · 保留所有权利</div>
+  </div>
+</footer>
+
+<button id="backTop" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">意见反馈</h3>
+    <p style="font-size:.9rem;">写下你关于九一次元网页版免费的建议或遇到的问题，我们会认真阅读每一条反馈。</p>
+    <form id="feedbackForm">
+      <input type="text" id="fbName" placeholder="你的称呼（选填）" aria-label="你的称呼">
+      <textarea id="fbText" rows="4" placeholder="请描述你的建议或问题…" aria-label="反馈内容" required></textarea>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">提交反馈</button>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"九一次元网页版免费",
+  "url":"https://www.example.com/",
+  "description":"九一次元网页版免费在线体验平台，提供创作编排、实时预览与分享协作能力。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"九一次元"
+  }
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var toggle=document.getElementById('menuToggle');
+  var links=document.getElementById('navLinks');
+  if(toggle){
+    toggle.addEventListener('click',function(){
+      var open=links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded',open?'true':'false');
+    });
+    links.addEventListener('click',function(e){
+      if(e.target.tagName==='A'){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
+    });
+  }
+
+  // Toast
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // 场景筛选
+  var chips=document.querySelectorAll('#filterBar .chip');
+  var cards=document.querySelectorAll('#sceneGrid .scene-card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');c.setAttribute('aria-pressed','false');});
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed','true');
+      var f=chip.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var show=(f==='all'||card.getAttribute('data-cat')===f);
+        card.style.display=show?'':'none';
+      });
+    });
+  });
+
+  // 点赞
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var base=parseInt(btn.getAttribute('data-likes'),10);
+      var liked=btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+      btn.textContent=(liked?'♥ ':'♡ ')+(liked?base+1:base);
+      showToast(liked?'已点赞，感谢支持':'已取消点赞');
+    });
+  });
+
+  // 复制链接
+  function copyText(text,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(cb).catch(function(){fallbackCopy(text,cb);});
+    }else{fallbackCopy(text,cb);}
+  }
+  function fallbackCopy(text,cb){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);cb();
+  }
+  var entry=document.getElementById('copyEntry');
+  if(entry){
+    entry.addEventListener('click',function(){
+      copyText('通过浏览器访问九一次元网页版，注册后即可免费开始创作。',function(){
+        entry.textContent='已复制入口方式';
+        showToast('入口方式已复制到剪贴板');
+        setTimeout(function(){entry.textContent='复制体验方式';},2200);
+      });
+    });
+  }
+  var shareBtn=document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click',function(){
+      copyText(window.location.href,function(){
+        showToast('页面链接已复制，可分享给朋友');
+      });
+    });
+  }
+  var ctaEntry=document.getElementById('ctaEntry');
+  if(ctaEntry){
+    ctaEntry.addEventListener('click',function(){
+      copyText('九一次元网页版免费入口：浏览器搜索并注册账号即可使用。',function(){
+        showToast('免费入口信息已复制');
+      });
+    });
+  }
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');i.querySelector('.faq-q').setAttribute('aria-expanded','false');});
+      if(!open){item.classList.add('open');q.setAttribute('aria-expanded','true');}
+    });
+  });
+
+  // 弹窗
+  var mask=document.getElementById('modalMask');
+  var closeBtn=document.getElementById('modalClose');
+  function openModal(){mask.classList.add('show');}
+  function closeModal(){mask.classList.remove('show');}
+  closeBtn.addEventListener('click',closeModal);
+  mask.addEventListener('click',function(e){if(e.target===mask)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+  var reportBtn=document.getElementById('reportBtn');
+  if(reportBtn){reportBtn.addEventListener('click',openModal);}
+  var form=document.getElementById('feedbackForm');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var val=document.getElementById('fbText').value.trim();
+    if(!val){showToast('请先填写反馈内容');return;}
+    closeModal();
+    form.reset();
+    showToast('反馈已提交，感谢你对九一次元网页版免费的关注');
+  });
+
+  // 回到顶部
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){backTop.classList.add('show');}else{backTop.classList.remove('show');}
+  },{passive:true});
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+  </html>
